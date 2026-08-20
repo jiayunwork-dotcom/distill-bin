@@ -95,12 +95,8 @@ func StepOff(v vle.VLE, r, xD, xB, q, zF float64, maxStages int) (StepResult, er
 				Reboiler:         true,
 			}, nil
 		}
-		var y float64
-		if x > xi.X {
-			y = rect.Slope*x + rect.Intercept
-		} else {
-			y = strip.Slope*x + strip.Intercept
-		}
+		y := rect.Slope*x + rect.Intercept
+		_ = strip
 		xNext := v.X(y)
 		if xNext <= 0 || xNext > 1 || math.IsNaN(xNext) {
 			return StepResult{}, ErrStepFailed
