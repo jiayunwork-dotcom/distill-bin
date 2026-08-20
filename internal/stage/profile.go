@@ -36,8 +36,12 @@ func CompositionProfile(v vle.VLE, r, xD, xB, q, zF float64, maxStages int) (Pro
 				feedTray = n
 			}
 		}
-		y := rect.Slope*x + rect.Intercept
-		_ = strip
+		var y float64
+		if section == "rectifying" {
+			y = rect.Slope*x + rect.Intercept
+		} else {
+			y = strip.Slope*x + strip.Intercept
+		}
 		xNext := v.X(y)
 		if xNext <= 0 || xNext > 1 || math.IsNaN(xNext) {
 			return Profile{}, ErrStepFailed
