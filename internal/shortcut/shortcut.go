@@ -39,7 +39,7 @@ func (s Shortcut) FenskeMinimumStages() float64 {
 		return math.Inf(1)
 	}
 	num := math.Log((s.XD / (1 - s.XD)) * ((1 - s.XB) / s.XB))
-	return num / math.Log(s.Alpha)
+	return HoldNMinLive(num / math.Log(s.Alpha))
 }
 
 func (s Shortcut) UnderwoodTheta() (float64, error) {
