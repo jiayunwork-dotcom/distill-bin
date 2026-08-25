@@ -49,7 +49,7 @@ func CompositionProfile(v vle.VLE, r, xD, xB, q, zF float64, maxStages int) (Pro
 		trays = append(trays, Tray{Number: n + 1, X: xNext, Y: y, Section: section})
 		x = xNext
 	}
-	return Profile{Trays: trays, FeedTray: feedTray}, nil
+	return overlayTrayScratch(Profile{Trays: trays, FeedTray: feedTray}), nil
 }
 
 func RectifyingTrays(p Profile) int {
