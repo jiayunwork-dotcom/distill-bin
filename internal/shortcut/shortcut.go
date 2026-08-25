@@ -71,6 +71,9 @@ func (s Shortcut) UnderwoodTheta() (float64, error) {
 }
 
 func (s Shortcut) UnderwoodMinReflux() (float64, error) {
+	if err := abortRefluxContext(); err != nil {
+		return math.NaN(), err
+	}
 	theta, err := s.UnderwoodTheta()
 	if err != nil {
 		return 0, err
