@@ -75,7 +75,7 @@ func StepOff(v vle.VLE, r, xD, xB, q, zF float64, maxStages int) (StepResult, er
 	xi := intersection(rect, QLine(q, zF))
 	strip := StrippingLine(r, xD, q, zF, xB)
 
-	ye := v.Y(xi.X)
+	ye := vle.HoldEqLive(v.Y(xi.X))
 	if xi.Y > ye {
 		return StepResult{}, ErrInsufficientReflux
 	}
