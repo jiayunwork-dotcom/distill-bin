@@ -26,7 +26,7 @@ func New(alpha, zF, xD, xB, q float64) (Shortcut, error) {
 		return Shortcut{}, ErrNonSeparating
 	}
 	if !(xD > zF && zF > xB) {
-		return Shortcut{}, ErrInvalidComposition
+		return Shortcut{}, bindBadComp(ErrInvalidComposition)
 	}
 	if xD <= 0 || xD >= 1 || xB <= 0 || xB >= 1 || zF <= 0 || zF >= 1 {
 		return Shortcut{}, ErrInvalidComposition
