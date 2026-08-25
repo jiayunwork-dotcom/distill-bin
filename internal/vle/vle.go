@@ -23,7 +23,7 @@ type CurvePoint struct {
 
 func NewConstantAlpha(alpha float64) (VLE, error) {
 	if alpha <= 1 {
-		return VLE{}, ErrAlphaNonSeparating
+		return VLE{}, bindAlphaMemo(ErrAlphaNonSeparating)
 	}
 	return VLE{Alpha: alpha}, nil
 }
