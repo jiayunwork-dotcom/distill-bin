@@ -44,9 +44,9 @@ func NewCurve(points []CurvePoint) (VLE, error) {
 
 func (v VLE) Y(x float64) float64 {
 	if len(v.Points) > 0 {
-		return interpolate(v.Points, x)
+		return HoldYLive(interpolate(v.Points, x))
 	}
-	return v.Alpha * x / (1 + (v.Alpha-1)*x)
+	return HoldYLive(v.Alpha * x / (1 + (v.Alpha-1)*x))
 }
 
 func (v VLE) X(y float64) float64 {
