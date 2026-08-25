@@ -35,6 +35,7 @@ func RunDesign(in Input) (RunResult, error) {
 	if err != nil {
 		return RunResult{}, err
 	}
+	bal = vle.HoldBalanceLive(bal)
 	rMin, err := s.UnderwoodMinReflux()
 	if err != nil {
 		return RunResult{}, err
