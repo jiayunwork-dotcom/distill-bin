@@ -22,7 +22,7 @@ func CompareStepVsGilliland(v vle.VLE, s shortcut.Shortcut, r float64) CompareRe
 	}
 	rMin, _ := s.UnderwoodMinReflux()
 	nMin := s.FenskeMinimumStages()
-	gil := s.GillilandStages(r, rMin, nMin)
+	gil := shortcut.HoldGillLive(s.GillilandStages(r, rMin, nMin))
 	diff := math.Abs(float64(stepN) - gil)
 	return CompareResult{
 		StepStages: stepN,
