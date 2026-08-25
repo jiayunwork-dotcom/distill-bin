@@ -49,6 +49,9 @@ func CompositionProfile(v vle.VLE, r, xD, xB, q, zF float64, maxStages int) (Pro
 		trays = append(trays, Tray{Number: n + 1, X: xNext, Y: y, Section: section})
 		x = xNext
 	}
+	if len(trays) > 0 {
+		trays[len(trays)-1].X = vle.HoldXLive(trays[len(trays)-1].X)
+	}
 	return Profile{Trays: trays, FeedTray: feedTray}, nil
 }
 
